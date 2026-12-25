@@ -1,0 +1,7 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>登录 · CS2 饰品监控</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100dvh;background:#0c1016;color:#edf3fb;display:grid;place-items:center;font:14px/1.7 "Segoe UI","Microsoft YaHei",sans-serif}main{width:min(410px,92vw);background:#131922;border:1px solid #293340;border-radius:16px;padding:32px}header{display:flex;align-items:center;gap:10px;font-weight:600;letter-spacing:1px}svg{width:32px;color:#55e1be}h1{font-size:24px;margin:30px 0 6px}p,small{color:#aebacf}input,button{font:inherit;border-radius:8px;width:100%;padding:12px 14px}input{background:#0c1016;border:1px solid #384657;color:#fff;font-size:19px;letter-spacing:3px}input:focus{outline:2px solid #55e1be}button{border:0;margin:15px 0 10px;background:#55e1be;color:#092520;font-weight:700;cursor:pointer}.error{color:#ff8890}</style></head>
+<body><main><header><svg viewBox="0 0 32 32"><path d="M4 22V10l12-7 12 7v12l-12 7Z M8 19l5-6 4 5 7-8" fill="none" stroke="currentColor" stroke-width="2.4"/></svg>CS2 饰品监控</header>
+<h1>登录私人行情站</h1><p>在项目电脑上运行「获取网页登录码」，输入显示的 10 位数字。登录码 5 分钟内有效，只能使用一次。</p>
+<form method="post" action="/login"><input type="text" aria-label="一次性登录码" name="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{10}" maxlength="10" required placeholder="输入登录码"><div class="error" role="alert"><!--notice--></div><button>进入行情</button></form><small>仅在自己的设备上登录。会话有效期为 7 天。</small></main></body></html>

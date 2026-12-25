@@ -1,0 +1,17 @@
+[Unit]
+Description=CS2 双平台只读行情采集
+StartLimitIntervalSec=50min
+StartLimitBurst=3
+
+[Service]
+Type=oneshot
+WorkingDirectory=%h/cs2-market
+Environment=OPENSKIN_PROXY=http://127.0.0.1:7890
+ExecStart=/usr/bin/python3 -B -X utf8 %h/cs2-market/monitor.py
+ExecStartPost=/usr/bin/python3 -B -X utf8 %h/cs2-market/qq_preview.py
+ExecStartPost=-/usr/bin/systemctl --user start --no-block cs2-qq-dispatch@hourly.service
+UMask=0077
+TimeoutStartSec=8min
+Restart=on-failure
+RestartSec=5min
+NoNewPrivileges=yes

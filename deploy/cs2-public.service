@@ -1,0 +1,15 @@
+[Unit]
+Description=CS2 私人行情站登录与只读快照
+[Service]
+WorkingDirectory=%h/cs2-market
+Environment=SHIELD_PROXY=http://127.0.0.1:7890
+ExecStart=/usr/bin/python3 -B -u -m public_market serve
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ReadWritePaths=%h/.local/state/cs2-site %h/cs2-market
+Restart=on-failure
+RestartSec=10
+UMask=0077
+[Install]
+WantedBy=default.target

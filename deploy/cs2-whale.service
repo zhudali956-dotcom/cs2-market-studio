@@ -1,0 +1,21 @@
+[Unit]
+Description=CS2 大商自动发现与 500 号分级建仓雷达引擎
+After=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=%h/cs2-market
+Environment=STEAM_PACE_SEC=28
+Environment=WHALE_PROXY=http://127.0.0.1:7890
+EnvironmentFile=-%h/cs2-market/steam_proxy.env
+ExecStart=/usr/bin/python3 -B -u %h/cs2-market/whale_radar.py
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ReadWritePaths=%h/cs2-market
+Restart=on-failure
+RestartSec=15
+UMask=0077
+
+[Install]
+WantedBy=default.target

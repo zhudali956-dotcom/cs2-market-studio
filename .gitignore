@@ -1,0 +1,59 @@
+# ─── 凭据与密钥（严禁入库） ───
+*.env
+!*.env.example
+!deploy/*.env.example
+.domestic_exact_pool.json
+.steam_public_gate*
+*secret*
+*cookie*
+
+# ─── 内部会话交接日志与一次性对账草稿（含服务器环境记录，仅留本地） ───
+当前交接摘要.md
+新对话交接-*.md
+CS2饰品行情延迟与实时复核_AI交接说明.md
+12月23日提醒对时.md
+QQ三类提醒回放-*.md
+QQ价差提醒-*.md
+QQ精简播报与筛选-*.md
+QQ长版异动与价差分段-*.md
+行情站上线验收.md
+免费行情核验.md
+求购核算与拦截样例.md
+需求与样例核对.md
+悠悠批量报告.md
+悠悠在售详情403核查-*.md
+获取网页登录码.cmd
+
+# ─── 运行时数据库、日志与缓存 ───
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+*.db
+*.jsonl
+*.lock
+*.log
+tradeup_live.json
+trial24/pending/
+trial24/bridge-status.json
+trial24/window.json
+trial24/identity.sha256
+
+# ─── 历史大数据包、静态生成大文件与临时截图 ───
+*.zip
+*.png
+*.jpg
+*.jpeg
+最新行情.html
+QQ播报明细.txt
+QQ播报预览.txt
+QQ时段试算.txt
+复盘-20261222/
+红线研究-20261223/
+复核-成交量与磨损/
+
+# ─── Python / 系统临时文件 ───
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.DS_Store
+Thumbs.db

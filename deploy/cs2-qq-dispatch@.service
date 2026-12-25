@@ -1,0 +1,12 @@
+[Unit]
+Description=CS2 QQ 私聊合辑 %i
+
+[Service]
+Type=oneshot
+WorkingDirectory=%h/cs2-market
+ExecStart=/usr/bin/python3 -B -X utf8 %h/cs2-market/qq_dispatch.py %i
+TimeoutStartSec=2min
+UMask=0077
+NoNewPrivileges=yes
+ProtectSystem=strict
+ReadWritePaths=%h/.config/cs2-market

@@ -1,0 +1,10 @@
+[Unit]
+Description=CS2 每30分钟更新公开库存
+
+[Timer]
+OnCalendar=*:00,30:00
+Persistent=true
+AccuracySec=30s
+
+[Install]
+WantedBy=timers.target

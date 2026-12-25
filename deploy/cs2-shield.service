@@ -1,0 +1,17 @@
+[Unit]
+Description=CS2 公开库存快照
+After=network-online.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=%h/cs2-market
+Environment=STEAM_PACE_SEC=28
+Environment=SHIELD_PROXY=http://127.0.0.1:7890
+EnvironmentFile=-%h/cs2-market/steam_proxy.env
+ExecStart=/usr/bin/python3 -B -m shield public --db 76561198000000001 76561198000000002
+UMask=0077
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ReadWritePaths=%h/cs2-market
+TimeoutStartSec=12min

@@ -1,0 +1,14 @@
+[Unit]
+Description=悠悠列表监控只读看板
+
+[Service]
+Type=simple
+WorkingDirectory=%h/cs2-market
+ExecStart=/usr/bin/python3 -B -u -m uu_board
+Restart=on-failure
+RestartSec=30
+NoNewPrivileges=yes
+UMask=0077
+
+[Install]
+WantedBy=default.target

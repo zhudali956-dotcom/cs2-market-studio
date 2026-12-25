@@ -1,0 +1,20 @@
+[Unit]
+Description=CS2 实单精确磨损炼金狙击引擎
+After=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=%h/cs2-market
+Environment=OPENSKIN_PROXY=http://127.0.0.1:7890
+Environment=TRADEUP_INTERVAL_SEC=180
+ExecStart=/usr/bin/python3 -B -u %h/cs2-market/tradeup_sniper.py
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ReadWritePaths=%h/cs2-market
+Restart=on-failure
+RestartSec=20
+UMask=0077
+
+[Install]
+WantedBy=default.target

@@ -1,0 +1,14 @@
+[Unit]
+Description=CS2 行情站独立 Cloudflare Tunnel
+After=cs2-public.service network-online.target
+Wants=cs2-public.service
+[Service]
+ExecStart=%h/bin/cloudflared tunnel --config %h/.cloudflared/cs2.yml --no-autoupdate run
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+Restart=on-failure
+RestartSec=10
+UMask=0077
+[Install]
+WantedBy=default.target

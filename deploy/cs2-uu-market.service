@@ -1,0 +1,18 @@
+[Unit]
+Description=悠悠市场分类与单件只读采集
+StartLimitIntervalSec=15min
+StartLimitBurst=3
+
+[Service]
+Type=simple
+WorkingDirectory=%h/cs2-market
+ExecStart=/usr/bin/xvfb-run -a -s "-screen 0 1280x880x24 -nolisten tcp" %h/venv/bin/python -B -u -m uu_worker
+Restart=on-failure
+RestartPreventExitStatus=42
+RestartSec=60
+NoNewPrivileges=yes
+PrivateTmp=yes
+UMask=0077
+
+[Install]
+WantedBy=default.target

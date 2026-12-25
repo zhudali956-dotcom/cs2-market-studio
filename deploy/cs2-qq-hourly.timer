@@ -1,0 +1,10 @@
+[Unit]
+Description=CS2 小时合辑，仅有新信号时发送
+
+[Timer]
+OnCalendar=*-*-* *:56:00 UTC
+AccuracySec=1s
+Unit=cs2-qq-dispatch@hourly.service
+
+[Install]
+WantedBy=timers.target

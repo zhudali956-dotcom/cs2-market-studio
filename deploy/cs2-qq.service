@@ -1,0 +1,13 @@
+[Unit]
+Description=CS2 QQ 私聊网关
+
+[Service]
+WorkingDirectory=%h/cs2-market
+ExecStart=%h/cs2-market/.venv/bin/python -B -u %h/cs2-market/qq_bot.py
+Restart=on-failure
+RestartSec=30s
+NoNewPrivileges=yes
+UMask=0077
+
+[Install]
+WantedBy=default.target

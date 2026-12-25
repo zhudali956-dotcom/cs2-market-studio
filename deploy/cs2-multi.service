@@ -1,0 +1,19 @@
+[Unit]
+Description=CS2 多平台实时行情与跨市套利引擎
+After=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=%h/cs2-market
+Environment=OPENSKIN_PROXY=http://127.0.0.1:7890
+ExecStart=/usr/bin/python3 -B -u %h/cs2-market/multi_market.py
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ReadWritePaths=%h/cs2-market
+Restart=on-failure
+RestartSec=10
+UMask=0077
+
+[Install]
+WantedBy=default.target

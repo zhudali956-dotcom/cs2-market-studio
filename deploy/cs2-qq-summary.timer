@@ -1,0 +1,11 @@
+[Unit]
+Description=CS2 双平台试验一次性总结
+
+[Timer]
+OnCalendar=2026-12-24 07:07:30 UTC
+AccuracySec=1s
+Persistent=true
+Unit=cs2-qq-dispatch@summary.service
+
+[Install]
+WantedBy=timers.target

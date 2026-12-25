@@ -1,0 +1,15 @@
+[Unit]
+Description=CS2 高价值重大信号 QQ 推送引擎（零日常刷屏）
+After=network-online.target cs2-qq.service
+
+[Service]
+Type=simple
+WorkingDirectory=%h/cs2-market
+ExecStart=%h/venv/bin/python -B -u %h/cs2-market/major_alerts.py
+Restart=always
+RestartSec=15
+NoNewPrivileges=yes
+UMask=0077
+
+[Install]
+WantedBy=default.target

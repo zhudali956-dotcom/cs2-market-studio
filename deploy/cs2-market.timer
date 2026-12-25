@@ -1,0 +1,10 @@
+[Unit]
+Description=CS2 每小时采集
+
+[Timer]
+OnCalendar=*-*-* *:53:53 UTC
+Persistent=true
+AccuracySec=1s
+
+[Install]
+WantedBy=timers.target
