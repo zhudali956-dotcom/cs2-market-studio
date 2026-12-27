@@ -37,32 +37,55 @@ def build_mock_bundle() -> dict:
 
     sample_arb = [
         dict(
-            id="arb-1", name="AK-47 | Redline (Field-Tested)", cn="AK-47 | 红线 (久经沙场)",
-            buy_source="csfloat", sell_source="uu", buy_cents=14200, sell_ask_cents=16450,
-            sell_bid_cents=15800, net_ask_cents=1780, net_ask_pct=0.1254,
+            id="arb-1", name="AK-47 | Redline (Field-Tested)", cn="AK-47 | 红线 (久经沙场)", template="1414", buff_id="33960",
+            buy_source="csfloat", sell_source="uu", buy_cents=14200, sell_ask=16450, sell_ask_cents=16450,
+            sell_bid=15800, sell_bid_cents=15800, net_ask_cents=1780, net_ask_pct=0.1254,
             net_bid_cents=1140, net_bid_pct=0.0803, skew_sec=14, strict30=1,
-            buy_usd=21.25, buy_observed=now - 18, sell_observed=now - 4, sell_volume=642,
+            buy_native=2125, buy_usd=21.25, buy_ts=now - 18, sell_ts=now - 4, buy_observed=now - 18, sell_observed=now - 4, sell_vol=642, sell_volume=642,
+            deposit_cents=144, sell_fee_cents=165,
             buy_url="https://csfloat.com/search?market_hash_name=AK-47%20%7C%20Redline%20(Field-Tested)",
             sell_url="https://www.youpin898.com/",
-            dumpRisk=dict(level="low", label="低位安全", chg7d=0.032, price7dCents=15940, whaleHolders=18, whaleTradable=42, reasons=[]),
+            dumpRisk=None,
         ),
         dict(
-            id="arb-2", name="AWP | Asiimov (Field-Tested)", cn="AWP | 二西莫夫 (久经沙场)",
-            buy_source="skinport", sell_source="buff", buy_cents=71800, sell_ask_cents=81500,
-            sell_bid_cents=79200, net_ask_cents=6840, net_ask_pct=0.0953,
+            id="arb-2", name="AWP | Asiimov (Field-Tested)", cn="AWP | 二西莫夫 (久经沙场)", template="1520", buff_id="34066",
+            buy_source="skinport", sell_source="buff", buy_cents=71800, sell_ask=81500, sell_ask_cents=81500,
+            sell_bid=79200, sell_bid_cents=79200, net_ask_cents=6840, net_ask_pct=0.0953,
             net_bid_cents=4620, net_bid_pct=0.0643, skew_sec=22, strict30=1,
-            buy_usd=107.5, buy_observed=now - 26, sell_observed=now - 4, sell_volume=285,
+            buy_native=10750, buy_usd=107.5, buy_ts=now - 26, sell_ts=now - 4, buy_observed=now - 26, sell_observed=now - 4, sell_vol=285, sell_volume=285,
+            deposit_cents=727, sell_fee_cents=2133,
             buy_url="https://skinport.com/", sell_url="https://buff.163.com/",
-            dumpRisk=dict(level="warn", label="警惕回调", chg7d=0.158, price7dCents=70380, whaleHolders=12, whaleTradable=55, reasons=["近7日上涨 +15.8%"]),
+            dumpRisk=dict(level="warn", tag="警惕回调", label="警惕回调", chg7d=0.158, price7dCents=70380, whaleHolders=12, whaleTradable=55, dumpableQty=55, reasons=["近7日上涨 +15.8%"]),
         ),
         dict(
-            id="arb-3", name="M4A1-S | Printstream (Minimal Wear)", cn="M4A1消音版 | 印花集 (略有磨损)",
-            buy_source="csfloat", sell_source="uu", buy_cents=184000, sell_ask_cents=208500,
-            sell_bid_cents=201000, net_ask_cents=18600, net_ask_pct=0.1011,
-            net_bid_cents=11200, net_bid_pct=0.0609, skew_sec=9, strict30=1,
-            buy_usd=275.4, buy_observed=now - 12, sell_observed=now - 3, sell_volume=190,
+            id="arb-3", name="M4A1-S | Printstream (Minimal Wear)", cn="M4A1消音版 | 印花集 (略有磨损)", template="1892", buff_id="835572",
+            buy_source="csfloat", sell_source="uu", buy_cents=184000, sell_ask=208500, sell_ask_cents=208500,
+            sell_bid=165500, sell_bid_cents=165500, net_ask_cents=18600, net_ask_pct=0.1011,
+            net_bid_cents=-16367, net_bid_pct=-0.0889, skew_sec=9, strict30=1,
+            buy_native=27545, buy_usd=275.45, buy_ts=now - 12, sell_ts=now - 3, buy_observed=now - 12, sell_observed=now - 3, sell_vol=190, sell_volume=190,
+            deposit_cents=1862, sell_fee_cents=2085,
             buy_url="https://csfloat.com/", sell_url="https://www.youpin898.com/",
-            dumpRisk=dict(level="high", label="高危·勿接盘", chg7d=0.294, price7dCents=161100, whaleHolders=24, whaleTradable=96, reasons=["近7日涨幅 +29.4%", "监控池可出 96 件"]),
+            dumpRisk=dict(level="high", tag="高危·勿接盘", label="高危·勿接盘", chg7d=1.27, price7dCents=91850, whaleHolders=24, whaleTradable=27, dumpableQty=27, reasons=["近7日涨幅 +127%", "监控池可砸 27 件，通用求购净余 -¥163.67"]),
+        ),
+        dict(
+            id="arb-4", name="Sport Gloves | Vice (Minimal Wear)", cn="运动手套（★） | 迈阿密风云 (略有磨损)", template="2108", buff_id="45421",
+            buy_source="csfloat", sell_source="uu", buy_cents=742100, sell_ask=779000, sell_ask_cents=779000,
+            sell_bid=758000, sell_bid_cents=758000, net_ask_cents=29088, net_ask_pct=0.0392,
+            net_bid_cents=8300, net_bid_pct=0.0112, skew_sec=18, strict30=1,
+            buy_native=101800, buy_usd=1018.0, buy_ts=now - 20, sell_ts=now - 2, buy_observed=now - 20, sell_observed=now - 2, sell_vol=49, sell_volume=49,
+            deposit_cents=7510, sell_fee_cents=7790,
+            buy_url="https://csfloat.com/", sell_url="https://www.youpin898.com/",
+            dumpRisk=None,
+        ),
+        dict(
+            id="arb-5", name="USP-S | Guardian (Factory New)", cn="USP 消音版 | 守护者 (崭新出厂)", template="1305", buff_id="35890",
+            buy_source="lisskins", sell_source="uu", buy_cents=4170, sell_ask=4620, sell_ask_cents=4620,
+            sell_bid=4480, sell_bid_cents=4480, net_ask_cents=404, net_ask_pct=0.0969,
+            net_bid_cents=265, net_bid_pct=0.0635, skew_sec=11, strict30=1,
+            buy_native=572, buy_usd=5.72, buy_ts=now - 14, sell_ts=now - 3, buy_observed=now - 14, sell_observed=now - 3, sell_vol=410, sell_volume=410,
+            deposit_cents=42, sell_fee_cents=46,
+            buy_url="https://lis-skins.com/", sell_url="https://www.youpin898.com/",
+            dumpRisk=None,
         ),
     ]
 
@@ -308,7 +331,7 @@ def build_mock_bundle() -> dict:
     )
 
 
-def make_handler(backend_url: str | None):
+def make_handler(backend_url: str | None, fallback_mock: bool = False):
     backend = backend_url.rstrip("/") if backend_url else None
 
     class PreviewHandler(BaseHTTPRequestHandler):
@@ -340,20 +363,43 @@ def make_handler(backend_url: str | None):
             if route == "/api":
                 return self._json(m["base"])
             if route == "/multi/prices":
-                items = [dict(name=a["name"], cn=a["cn"], cat="步枪/狙击", uu_ask=a["sell_ask_cents"], buff_ask=a["sell_ask_cents"] + 200, cf_ask=a["buy_cents"], volume=a["sell_volume"], net_pct=a["net_ask_pct"]) for a in m["sample_arb"]]
-                return self._json(dict(now=now, items=items))
+                items = [
+                    [
+                        a["name"], a["cn"], a.get("template", "1001"), a.get("buff_id", "33000"),
+                        a["buy_source"], a["buy_cents"], a.get("buy_native"), a.get("buy_ts", now - 15),
+                        a["sell_source"], a["sell_ask_cents"], a["sell_bid_cents"], a["sell_volume"], a.get("sell_ts", now - 5),
+                        a["net_ask_pct"], 3, 2,
+                    ]
+                    for a in m["sample_arb"]
+                ]
+                return self._json(dict(at=m["base"]["multi"]["arbAt"], items=items))
             if route == "/multi/item":
                 nm = (qs.get("name") or [m["sample_arb"][0]["name"]])[0]
                 a = next((x for x in m["sample_arb"] if x["name"] == nm), m["sample_arb"][0])
                 return self._json(dict(
-                    now=now, name=a["name"], cn=a["cn"],
+                    now=now,
+                    meta=dict(name=a["name"], cn=a["cn"], template=a.get("template", "1001"), buff_id=a.get("buff_id", "33000")),
                     quotes=[
-                        dict(source="uu", label="悠悠有品", side="domestic", currency="CNY", ask_cents=a["sell_ask_cents"], bid_cents=a["sell_bid_cents"], volume=a["sell_volume"], observed=now - 8, direct=1, url=a["sell_url"]),
-                        dict(source="buff", label="网易 BUFF", side="domestic", currency="CNY", ask_cents=a["sell_ask_cents"] + 150, bid_cents=a["sell_bid_cents"] - 100, volume=240, observed=now - 14, direct=1, url="https://buff.163.com/"),
-                        dict(source="csfloat", label="CSFloat", side="overseas", currency="USD", ask_cents=a["buy_cents"], ask_native=a["buy_usd"], bid_cents=None, volume=86, observed=now - 12, direct=1, url=a["buy_url"]),
+                        dict(source="csfloat", label="CSFloat", side="buy", currency="USD", ask_cents=a["buy_cents"], ask_native=a.get("buy_native", 2125), bid_cents=None, volume=86, observed=now - 12, direct=1, url=a["buy_url"]),
+                        dict(source="uu", label="悠悠有品", side="sell", currency="CNY", ask_cents=a["sell_ask_cents"], bid_cents=a["sell_bid_cents"], volume=a["sell_volume"], observed=now - 8, direct=1, url=a["sell_url"]),
+                        dict(source="buff", label="网易 BUFF", side="sell", currency="CNY", ask_cents=a["sell_ask_cents"] + 150, bid_cents=a["sell_bid_cents"] - 100, volume=240, observed=now - 14, direct=1, url="https://buff.163.com/"),
                     ],
-                    pairs=[a], history=[[now - (12 - i) * 3600, a["sell_ask_cents"] - 300 + i * 35, a["buy_cents"] - 150 + i * 20] for i in range(13)],
-                    dumpRisk=a["dumpRisk"], whaleHolders=[],
+                    pairs=[a],
+                    history=dict(
+                        uu=[[now - (12 - i) * 3600, a["sell_ask_cents"] - 300 + i * 35, a["sell_bid_cents"], 180] for i in range(13)],
+                        csfloat=[[now - (12 - i) * 3600, a["buy_cents"] - 150 + i * 20, None, 65] for i in range(13)],
+                    ),
+                    hourly=[[now - (24 - i) * 3600, a["buy_cents"] - 200 + i * 12, a["sell_ask_cents"] - 350 + i * 18] for i in range(25)],
+                    dumpRisk=a["dumpRisk"],
+                    whaleHolders=dict(
+                        count=2, totalQty=58, tradableQty=46, net7d=14, buyers7d=2, stage="低位连吸",
+                        topHolders=[dict(steam_id="76561198000000001", label="示例主力甲", tier="S", qty=36, tradable_qty=30, delta_7d=10)],
+                        cfSellers=[
+                            dict(sid="76561198000000001", label="CSFloat大商 · Lunar", tier="S", trades=18, usd=round(a["buy_usd"], 2)),
+                            dict(sid="76561198000000001", label="CSFloat大商 · Lunar", tier="S", trades=18, usd=round(a["buy_usd"], 2)),
+                            dict(sid="76561198000000002", label="CSFloat大商 · Frost", tier="A", trades=9, usd=round(a["buy_usd"] * 1.015, 2), float=0.0742),
+                        ],
+                    ),
                 ))
             if route == "/whale/search":
                 q = (qs.get("q") or [""])[0].lower()
@@ -422,6 +468,9 @@ def make_handler(backend_url: str | None):
             except urllib.error.HTTPError as exc:
                 self._send(exc.code, exc.read(), exc.headers.get("Content-Type") or "text/plain; charset=utf-8")
             except Exception as exc:
+                if fallback_mock and method == "GET":
+                    parts = urlsplit(self.path)
+                    return self._serve_mock(parts.path, parse_qs(parts.query))
                 self._send(502, f"Proxy error ({backend}): {exc}".encode("utf-8"), "text/plain; charset=utf-8")
 
         def do_GET(self):
@@ -446,8 +495,9 @@ def main():
     ap = argparse.ArgumentParser(description="CS2 行情终端前端本地热预览（默认离线模拟数据）")
     ap.add_argument("--port", type=int, default=8080, help="本地预览端口（默认 8080）")
     ap.add_argument("--backend", default="", help="可选：本地后端地址，例如 http://127.0.0.1:8765（留空使用内置离线模拟数据）")
+    ap.add_argument("--fallback-mock", action="store_true", help="联调后端不可达时自动降级到离线模拟数据")
     args = ap.parse_args()
-    srv = ThreadingHTTPServer(("127.0.0.1", args.port), make_handler(args.backend or None))
+    srv = ThreadingHTTPServer(("127.0.0.1", args.port), make_handler(args.backend or None, args.fallback_mock))
     mode = f"API 转发 → {args.backend}" if args.backend else "内置离线模拟数据（Mock Mode）"
     print(f"前端预览已启动：http://127.0.0.1:{args.port}  [{mode}]", flush=True)
     srv.serve_forever()
